@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios de Mantenimiento Mitad del Mundo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="img/Logo Mitad de Mundo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#inicio" class="logo">
+                <div class="bush-background"></div>
+                <img src="img/Logo Mitad de Mundo.png" alt="Logo Mitad del Mundo" class="logo-img">
+                <div class="logo-text-container">
+                    <h1>Servicios de Mantenimiento <br><span class="animated-green-text">Mitad del Mundo</span></h1>
+                </div>
+            </a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="quienes-somos.html">Quiénes somos</a></li>
+                    <li class="dropdown">
+                        <a href="servicios.html">Servicios <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="mantenimiento-piscinas-murcia.html">Mantenimiento de Piscinas en Murcia</a></li>
+                            <li><a href="mantenimiento-jardines-murcia.html">Mantenimiento de Jardines en Murcia</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/MantenimientoylimpiezaMitaddelMundo" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/mantenimientomitaddelmundo_/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/34626254890"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-bg-left"></div>
+        <div class="container hero-content">
+            <div class="hero-text-block">
+                <h2>Servicios de Mantenimiento<br><span class="gradient-shadow-wrapper"><span class="animated-light-green-text">Mitad del Mundo</span></span></h2>
+                <p>Empresa de mantenimiento de Murcia. Hacemos todo tipo de mantenimiento en piscinas y jardines.</p>
+                <a href="#contacto" class="btn btn-primary">PIDE TU PRESUPUESTO</a>
+            </div>
+            <div class="hero-carousel-block">
+                <div class="slider-wrapper">
+                    <div class="slide">
+                        <img src="img/jardin 2.jpg" alt="Jardín 2">
+                        <div class="slide-content">
+                            <div class="slide-text-block block-1">Servicios de Mantenimiento Mitad del Mundo.</div>
+                            <div class="slide-text-block block-2">Hacemos todo tipo de mantenimiento en piscinas y jardines.</div>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="img/Arbol alto.jpeg" alt="Arbol alto">
+                        <div class="slide-content">
+                            <div class="slide-text-block block-1">Podas en altura</div>
+                            <div class="slide-text-block block-2">Podamos árboles y palmeras altas</div>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="img/Jardin.jpg" alt="Jardín">
+                        <div class="slide-content">
+                            <div class="slide-text-block block-1">Limpieza y mantenimiento de jardines</div>
+                            <div class="slide-text-block block-2">Tenemos a los jardineros más profesionales del sector</div>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="img/piscina.jpg" alt="Piscina">
+                        <div class="slide-content">
+                            <div class="slide-text-block block-1">Mantenimiento de Piscinas</div>
+                            <div class="slide-text-block block-2">Hacemos cualquier tipo de mantenimientos a piscinas de todas las formas y tamaños</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="services section">
+        <div class="container reveal fade-up">
+            <div class="animated-title-container">
+                <div class="title-glass-card">
+                    <h2 class="section-title">Nuestros Servicios</h2>
+                </div>
+            </div>
+
+            <div style="position: relative; margin-bottom: 50px;">
+                <div style="width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--primary-color), transparent);"></div>
+                <div style="position: absolute; top: -5px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--primary-color);"></div>
+                <div style="position: absolute; top: -5px; right: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--primary-color);"></div>
+            </div>
+
+            <div class="services-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; position: relative; margin-top: -60px;">
+                <div class="service-card" 
+                     onmouseenter="document.getElementById('glow-1').classList.add('active-glow')" 
+                     onmouseleave="document.getElementById('glow-1').classList.remove('active-glow')">
+                    <img src="img/Jardin.jpg" alt="Mantenimiento de jardines">
+                    <h3>Mantenimiento de jardines</h3>
+                    <p>Cuidado integral de plantas, césped, riego y diseño paisajístico para un entorno siempre verde.</p>
+                </div>
+                <div class="service-card" 
+                     onmouseenter="document.getElementById('glow-2').classList.add('active-glow')" 
+                     onmouseleave="document.getElementById('glow-2').classList.remove('active-glow')">
+                    <img src="img/Liempieza.jpg" alt="Limpieza y mantenimiento">
+                    <h3>Limpieza y mantenimiento</h3>
+                    <p>Mantenemos su espacio impecable durante todo el año con servicios profesionales y detallados.</p>
+                </div>
+                <div class="service-card" 
+                     onmouseenter="document.getElementById('glow-3').classList.add('active-glow')" 
+                     onmouseleave="document.getElementById('glow-3').classList.remove('active-glow')">
+                    <img src="img/piscina.jpg" alt="Mantenimiento de piscinas">
+                    <h3>Mantenimiento de piscinas</h3>
+                    <p>Control de químicos, limpieza de fondos y revisión de sistemas para un agua cristalina y saludable.</p>
+                </div>
+            </div>
+
+            <!-- SVG Connecting Lines with Neon Glow -->
+            <div style="width: 100%; max-width: 1000px; margin: 0 auto; height: 80px; position: relative; margin-top: 0; z-index: 1;">
+                <svg viewBox="0 0 1000 80" preserveAspectRatio="none" style="width: 100%; height: 100%; display: block;">
+                    <!-- Base paths (Light grey) -->
+                    <path d="M 166 0 L 166 30 Q 166 40, 176 40 L 490 40 Q 500 40, 500 50 L 500 80" stroke="#f0f0f0" stroke-width="2" fill="none" stroke-linecap="round" />
+                    <path d="M 500 0 L 500 80" stroke="#f0f0f0" stroke-width="2" fill="none" stroke-linecap="round" />
+                    <path d="M 833 0 L 833 30 Q 833 40, 823 40 L 510 40 Q 500 40, 500 50 L 500 80" stroke="#f0f0f0" stroke-width="2" fill="none" stroke-linecap="round" />
+                    
+                    <!-- Glow paths (Hidden by default) -->
+                    <path id="glow-1" class="neon-path" d="M 166 0 L 166 30 Q 166 40, 176 40 L 490 40 Q 500 40, 500 50 L 500 80" stroke="var(--primary-color)" stroke-width="4" fill="none" stroke-linecap="round" />
+                    <path id="glow-2" class="neon-path" d="M 500 0 L 500 80" stroke="var(--primary-color)" stroke-width="4" fill="none" stroke-linecap="round" />
+                    <path id="glow-3" class="neon-path" d="M 833 0 L 833 30 Q 833 40, 823 40 L 510 40 Q 500 40, 500 50 L 500 80" stroke="var(--primary-color)" stroke-width="4" fill="none" stroke-linecap="round" />
+                    
+                    <!-- Connection points -->
+                    <circle cx="166" cy="3" r="6" fill="var(--primary-color)" />
+                    <circle cx="500" cy="3" r="6" fill="var(--primary-color)" />
+                    <circle cx="833" cy="3" r="6" fill="var(--primary-color)" />
+                </svg>
+            </div>
+
+            <style>
+                .neon-path {
+                    stroke-dasharray: 1000;
+                    stroke-dashoffset: 1000;
+                    opacity: 0;
+                    filter: drop-shadow(0 0 5px var(--primary-color));
+                    transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
+                }
+                .active-glow {
+                    opacity: 1 !important;
+                    stroke-dashoffset: 0;
+                    transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+                }
+            </style>
+
+            <div style="text-align: center; margin-top: 0;">
+                <a href="contacto.html" class="btn btn-primary">Solicitar Presupuesto Gratuito</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="quienes-somos" class="values section bg-light">
+        <div class="container reveal fade-up">
+            <div class="animated-title-container">
+                <div class="title-glass-card">
+                    <h2 class="section-title"><i class="fas fa-star" style="color: var(--primary-color); margin-right: 15px;"></i>Nuestros Valores</h2>
+                </div>
+            </div>
+            <div class="values-grid">
+                <div class="value-item">
+                    <i class="fas fa-medal"></i>
+                    <h3>Experiencia</h3>
+                    <p>Llevamos trabajando en el mantenimiento de piscinas y jardines más de 15 años, lo que nos convierte en expertos del sector.</p>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <h3>Presupuesto sin compromiso</h3>
+                    <p>Ponte en contacto con nosotros, cuéntanos qué es lo que necesitas y te daremos un presupuesto sin compromiso.</p>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-users"></i>
+                    <h3>Asesoramiento personalizado</h3>
+                    <p>Nos adaptamos a las necesidades específicas de cada cliente y espacio.</p>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-piggy-bank"></i>
+                    <h3>Económico</h3>
+                    <p>Ofrecemos la mejor relación calidad-precio en Murcia y alrededores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews section">
+        <div class="container reveal fade-up">
+            <div class="animated-title-container">
+                <div class="title-glass-card">
+                    <h2 class="section-title"><i class="fas fa-quote-left" style="color: var(--primary-color); margin-right: 15px;"></i>Lo que dicen nuestros clientes</h2>
+                </div>
+            </div>
+            <div class="reviews-carousel-container">
+                <div class="reviews-track" id="reviewsTrack">
+                    <div class="review-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?fit=crop&w=150&h=150&q=80" alt="Dani Ros Vera" class="reviewer-img">
+                                <div class="reviewer-info">
+                                    <h4>Dani Ros Vera</h4>
+                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                </div>
+                            </div>
+                            <p>"Solo puedo tener palabras de agradecimiento: puntuales, trabajadores incansables, amabilidad y precios muy económicos. Dejaron el jardín impecable."</p>
+                        </div>
+                    </div>
+                    <div class="review-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?fit=crop&w=150&h=150&q=80" alt="Jorge de la Parte" class="reviewer-img">
+                                <div class="reviewer-info">
+                                    <h4>Jorge de la Parte</h4>
+                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+                                </div>
+                            </div>
+                            <p>"Puntualidad y trabajo excelente. La limpieza final tras la poda fue asombrosa, todo muy profesional. La relación calidad/precio es perfecta."</p>
+                        </div>
+                    </div>
+                    <div class="review-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=150&h=150&q=80" alt="Diego Fmb" class="reviewer-img">
+                                <div class="reviewer-info">
+                                    <h4>Diego Fmb</h4>
+                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                </div>
+                            </div>
+                            <p>"Excelentes profesionales. Rapidez y eficacia en la poda de palmeras y mantenimiento de la piscina. Precio muy ajustado para la calidad que dan."</p>
+                        </div>
+                    </div>
+                    <div class="review-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?fit=crop&w=150&h=150&q=80" alt="Elena Martínez" class="reviewer-img">
+                                <div class="reviewer-info">
+                                    <h4>Elena Martínez</h4>
+                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+                                </div>
+                            </div>
+                            <p>"Desde que se encargan de mi jardín, luce espectacular. Son muy detallistas y siempre me asesoran sobre qué plantas poner según la temporada."</p>
+                        </div>
+                    </div>
+                    <div class="review-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?fit=crop&w=150&h=150&q=80" alt="Laura Sánchez" class="reviewer-img">
+                                <div class="reviewer-info">
+                                    <h4>Laura Sánchez</h4>
+                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                </div>
+                            </div>
+                            <p>"Llamé para una limpieza urgente de piscina y vinieron el mismo día. Un servicio impecable y un trato muy cercano. Totalmente recomendables."</p>
+                        </div>
+                    </div>
+                    <div class="review-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?fit=crop&w=150&h=150&q=80" alt="Carlos Gómez" class="reviewer-img">
+                                <div class="reviewer-info">
+                                    <h4>Carlos Gómez</h4>
+                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+                                </div>
+                            </div>
+                            <p>"Grandes profesionales de la jardinería en Murcia. Realizaron un diseño de riego automático que me ha ahorrado mucho tiempo y agua. Muy serios."</p>
+                        </div>
+                    </div>
+                    <div class="review-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <img src="https://images.unsplash.com/photo-1548142813-c348350df52b?fit=crop&w=150&h=150&q=80" alt="Sofía Ruiz" class="reviewer-img">
+                                <div class="reviewer-info">
+                                    <h4>Sofía Ruiz</h4>
+                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                </div>
+                            </div>
+                            <p>"El mantenimiento de mi comunidad ha mejorado muchísimo desde que están ellos. Las zonas comunes están siempre perfectas y las plantas muy sanas."</p>
+                        </div>
+                    </div>
+                    <div class="review-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?fit=crop&w=150&h=150&q=80" alt="Antonio Marín" class="reviewer-img">
+                                <div class="reviewer-info">
+                                    <h4>Antonio Marín</h4>
+                                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+                                </div>
+                            </div>
+                            <p>"Confianza plena en su trabajo. Llevan el mantenimiento de mi piscina desde hace años y nunca he tenido un solo problema. Son los mejores."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reviews-nav">
+                    <button class="review-nav-btn prev-review" onclick="moveReviews(-1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="review-nav-btn next-review" onclick="moveReviews(1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="reviews-dots" id="reviewsDots">
+                    <!-- Dots generated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div style="margin-bottom: 25px;">
+                    <img src="img/Logo Mitad de Mundo.png" alt="Logo" style="height: 65px; filter: brightness(0) invert(1);">
+                </div>
+                <p>Especialistas en el mantenimiento integral de espacios verdes y zonas de baño en la Región de Murcia. Más de 15 años transformando entornos.</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/MantenimientoylimpiezaMitaddelMundo" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/mantenimientomitaddelmundo_/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/34626254890"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="mantenimiento-jardines-murcia.html"><i class="fas fa-chevron-right"></i> Jardines</a></li>
+                    <li><a href="mantenimiento-piscinas-murcia.html"><i class="fas fa-chevron-right"></i> Piscinas</a></li>
+                    <li><a href="galeria.html"><i class="fas fa-chevron-right"></i> Galería</a></li>
+                    <li><a href="contacto.html"><i class="fas fa-chevron-right"></i> Presupuesto</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Enlaces de interés</h3>
+                <ul>
+                    <li><a href="https://www.comerciosyservicios.com/empresademantenimientosenmurcia.htm" target="_blank"><i class="fas fa-external-link-alt"></i> Comercios y servicios</a></li>
+                    <li><a href="politica-privacidad.html"><i class="fas fa-shield-alt"></i> Política de privacidad</a></li>
+                    <li><a href="aviso-legal.html"><i class="fas fa-file-contract"></i> Aviso Legal</a></li>
+                    <li><a href="politica-cookies.html"><i class="fas fa-cookie-bite"></i> Política de cookies</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <div class="footer-contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>Murcia, España <br>(Toda la provincia)</p>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-phone"></i>
+                    <p>626 254 890 <br> 633 113 804 <br> 696 318 687</p>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>abad-rigoberto@hotmail.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="container" style="margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px;">
+            <div class="footer-info-desplegable">
+                <details>
+                    <summary style="color: var(--white); font-weight: 700; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; font-size: 1.1rem;">
+                        <i class="fas fa-info-circle" style="color: var(--primary-color);"></i> Información de interés
+                        <i class="fas fa-chevron-down" style="font-size: 0.8rem; transition: transform 0.3s;"></i>
+                    </summary>
+                    <div style="margin-top: 15px; color: #b0b0b0; font-size: 0.95rem; line-height: 1.6;">
+                        <p>Si quiere o necesita poder acceder a nuestras hojas de reclamaciones, solo tiene que ponerse en contacto con nosotros a través del siguiente email: <a href="mailto:abad-rigoberto@hotmail.com" style="color: var(--primary-color); text-decoration: underline;">abad-rigoberto@hotmail.com</a> y te daremos información detallada.</p>
+                        <p style="margin-top: 10px;">Asimismo, si necesita gestionar algún tipo de queja, deberá enviarnos un correo electrónico a la misma dirección <a href="mailto:abad-rigoberto@hotmail.com" style="color: var(--primary-color); text-decoration: underline;">abad-rigoberto@hotmail.com</a> para poder atenderla con la máxima celeridad posible.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 <strong>Servicios de Mantenimiento Mitad del Mundo</strong>. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botón WhatsApp Flotante -->
+    <a href="https://wa.me/34626254890" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

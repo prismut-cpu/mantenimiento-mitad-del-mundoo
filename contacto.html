@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Mantenimiento Mitad del Mundo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="img/Logo Mitad de Mundo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        .contact-form {
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        .form-group textarea {
+            height: 150px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header" style="height: 80px;">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="bush-background"></div>
+                <img src="img/Logo Mitad de Mundo.png" alt="Logo Mitad del Mundo" class="logo-img">
+                <div class="logo-text-container">
+                    <h1>Servicios de Mantenimiento <br><span class="animated-green-text">Mitad del Mundo</span></h1>
+                </div>
+            </a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="quienes-somos.html">Quiénes somos</a></li>
+                    <li class="dropdown">
+                        <a href="servicios.html">Servicios <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="mantenimiento-piscinas-murcia.html">Mantenimiento de Piscinas en Murcia</a></li>
+                            <li><a href="mantenimiento-jardines-murcia.html">Mantenimiento de Jardines en Murcia</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/MantenimientoylimpiezaMitaddelMundo" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/mantenimientomitaddelmundo_/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/34626254890"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main style="margin-top: 80px;">
+        <section class="section" style="background: linear-gradient(135deg, var(--white) 0%, #f1f8e9 100%); position: relative; overflow: hidden;">
+            <!-- Elementos decorativos de fondo -->
+            <div style="position: absolute; top: -50px; right: -50px; width: 300px; height: 300px; background: rgba(47, 176, 78, 0.05); border-radius: 50%; z-index: 0;"></div>
+            <div style="position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; background: rgba(47, 176, 78, 0.03); border-radius: 50%; z-index: 0;"></div>
+            
+            <div class="container" style="position: relative; z-index: 1;">
+                <div class="animated-title-container">
+                    <div class="title-glass-card">
+                        <h2 class="section-title"><i class="fas fa-envelope-open-text" style="color: var(--primary-color); margin-right: 15px;"></i>Contacta con Nosotros</h2>
+                    </div>
+                </div>
+                <div class="contact-container reveal fade-up">
+                    <div class="contact-info">
+                        <h3 style="color: var(--primary-color); margin-bottom: 25px; font-size: 2rem; font-weight: 800;">Información de Contacto</h3>
+                        <p style="margin-bottom: 40px; font-size: 1.1rem; color: var(--text-light); line-height: 1.8;">Estamos a su entera disposición para cualquier consulta técnica o para solicitar un presupuesto personalizado sin compromiso en toda la Región de Murcia.</p>
+                        
+                        <div style="margin-bottom: 30px; display: flex; align-items: flex-start;">
+                            <div style="width: 50px; height: 50px; background: var(--white); border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px rgba(0,0,0,0.05); margin-right: 20px;">
+                                <i class="fas fa-map-marker-alt" style="color: var(--primary-color); font-size: 1.2rem;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-weight: 700; margin-bottom: 5px;">Ubicación</h4>
+                                <p style="color: var(--text-light);">Murcia, España (Damos servicio a toda la provincia)</p>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 30px; display: flex; align-items: flex-start;">
+                            <div style="width: 50px; height: 50px; background: var(--white); border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px rgba(0,0,0,0.05); margin-right: 20px;">
+                                <i class="fas fa-phone" style="color: var(--primary-color); font-size: 1.2rem;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-weight: 700; margin-bottom: 5px;">Teléfonos</h4>
+                                <p style="color: var(--text-light);">626 254 890 / 633 113 804 / 696 318 687</p>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 30px; display: flex; align-items: flex-start;">
+                            <div style="width: 50px; height: 50px; background: var(--white); border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px rgba(0,0,0,0.05); margin-right: 20px;">
+                                <i class="fas fa-envelope" style="color: var(--primary-color); font-size: 1.2rem;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-weight: 700; margin-bottom: 5px;">Email</h4>
+                                <p style="color: var(--text-light);">abad-rigoberto@hotmail.com</p>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 50px;">
+                            <h3 style="font-size: 1.5rem; margin-bottom: 20px;">Síguenos en Redes</h3>
+                            <div class="social-icons" style="margin-top: 15px;">
+                                <a href="https://www.facebook.com/MantenimientoylimpiezaMitaddelMundo" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                                <a href="https://www.instagram.com/mantenimientomitaddelmundo_/" target="_blank"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <form id="contactForm" class="contact-form" style="background: var(--white); padding: 50px; border-radius: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.1); border: 1px solid rgba(47, 176, 78, 0.1);">
+                        <h3 style="margin-bottom: 10px; font-size: 1.8rem; font-weight: 700;">Envíanos un Mensaje</h3>
+                        <p style="color: var(--primary-color); font-size: 0.9rem; margin-bottom: 30px; font-weight: 600;">* Todos los campos son obligatorios</p>
+                        
+                        <div id="formError" style="display: none; background: #ffebee; color: #c62828; padding: 15px; border-radius: 10px; margin-bottom: 25px; border: 1px solid #ffcdd2; font-size: 0.95rem;">
+                            <i class="fas fa-exclamation-circle" style="margin-right: 10px;"></i>
+                            Por favor, rellene todos los campos para poder enviar su solicitud.
+                        </div>
+
+                        <div class="form-group">
+                            <label style="color: var(--text-color);">Nombre Completo</label>
+                            <input type="text" id="name" name="name" placeholder="Su nombre" required style="background: #f9f9f9; border: 1px solid #eee; padding: 15px;">
+                        </div>
+                        <div class="form-group">
+                            <label style="color: var(--text-color);">Email de Contacto</label>
+                            <input type="email" id="email" name="email" placeholder="su@email.com" required style="background: #f9f9f9; border: 1px solid #eee; padding: 15px;">
+                        </div>
+                        <div class="form-group">
+                            <label style="color: var(--text-color);">Asunto o Servicio</label>
+                            <input type="text" id="subject" name="subject" placeholder="Ej: Presupuesto Piscina" required style="background: #f9f9f9; border: 1px solid #eee; padding: 15px;">
+                        </div>
+                        <div class="form-group">
+                            <label style="color: var(--text-color);">Mensaje</label>
+                            <textarea id="message" name="message" placeholder="¿En qué podemos ayudarle?" required style="background: #f9f9f9; border: 1px solid #eee; padding: 15px;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 18px; font-weight: 700; letter-spacing: 1px;">ENVIAR SOLICITUD</button>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div style="margin-bottom: 25px;">
+                    <img src="img/Logo Mitad de Mundo.png" alt="Logo" style="height: 65px; filter: brightness(0) invert(1);">
+                </div>
+                <p>Especialistas en el mantenimiento integral de espacios verdes y zonas de baño en la Región de Murcia. Más de 15 años transformando entornos.</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/MantenimientoylimpiezaMitaddelMundo" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/mantenimientomitaddelmundo_/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/34626254890"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="mantenimiento-jardines-murcia.html"><i class="fas fa-chevron-right"></i> Jardines</a></li>
+                    <li><a href="mantenimiento-piscinas-murcia.html"><i class="fas fa-chevron-right"></i> Piscinas</a></li>
+                    <li><a href="galeria.html"><i class="fas fa-chevron-right"></i> Galería</a></li>
+                    <li><a href="contacto.html"><i class="fas fa-chevron-right"></i> Presupuesto</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Enlaces de interés</h3>
+                <ul>
+                    <li><a href="https://www.comerciosyservicios.com/empresademantenimientosenmurcia.htm" target="_blank"><i class="fas fa-external-link-alt"></i> Comercios y servicios</a></li>
+                    <li><a href="politica-privacidad.html"><i class="fas fa-shield-alt"></i> Política de privacidad</a></li>
+                    <li><a href="aviso-legal.html"><i class="fas fa-file-contract"></i> Aviso Legal</a></li>
+                    <li><a href="politica-cookies.html"><i class="fas fa-cookie-bite"></i> Política de cookies</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <div class="footer-contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>Murcia, España <br>(Toda la provincia)</p>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-phone"></i>
+                    <p>626 254 890 <br> 633 113 804 <br> 696 318 687</p>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>abad-rigoberto@hotmail.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="container" style="margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px;">
+            <div class="footer-info-desplegable">
+                <details>
+                    <summary style="color: var(--white); font-weight: 700; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; font-size: 1.1rem;">
+                        <i class="fas fa-info-circle" style="color: var(--primary-color);"></i> Información de interés
+                        <i class="fas fa-chevron-down" style="font-size: 0.8rem; transition: transform 0.3s;"></i>
+                    </summary>
+                    <div style="margin-top: 15px; color: #b0b0b0; font-size: 0.95rem; line-height: 1.6;">
+                        <p>Si quiere o necesita poder acceder a nuestras hojas de reclamaciones, solo tiene que ponerse en contacto con nosotros a través del siguiente email: <a href="mailto:abad-rigoberto@hotmail.com" style="color: var(--primary-color); text-decoration: underline;">abad-rigoberto@hotmail.com</a> y te daremos información detallada.</p>
+                        <p style="margin-top: 10px;">Asimismo, si necesita gestionar algún tipo de queja, deberá enviarnos un correo electrónico a la misma dirección <a href="mailto:abad-rigoberto@hotmail.com" style="color: var(--primary-color); text-decoration: underline;">abad-rigoberto@hotmail.com</a> para poder atenderla con la máxima celeridad posible.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 <strong>Servicios de Mantenimiento Mitad del Mundo</strong>. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/34626254890" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

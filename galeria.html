@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería - Mantenimiento Mitad del Mundo</title>
+    <link rel="stylesheet" href="css/styles.css?v=4">
+    <link rel="icon" type="image/png" href="img/Logo Mitad de Mundo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos de la Galería Inline para asegurar funcionamiento */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            aspect-ratio: 1 / 1;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            background: #eee;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(47, 176, 78, 0.2);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Lightbox - Desenfoque Puro y Flechas de Alto Contraste */
+        .custom-lightbox {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .custom-lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-img-container {
+            position: relative;
+            max-width: 85%;
+            max-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .custom-lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 12px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 5px solid white;
+            background: white;
+        }
+
+        .custom-lightbox.active .custom-lightbox-img {
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #2fb04e;
+            font-size: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 100001;
+            line-height: 1;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 70px;
+            height: 70px;
+            background: white;
+            color: #2fb04e;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            cursor: pointer;
+            z-index: 100001;
+            transition: all 0.3s ease;
+            user-select: none;
+            border: none;
+        }
+
+        .nav-btn:hover {
+            background: #2fb04e;
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev-btn { left: 40px; }
+        .next-btn { right: 40px; }
+
+        @media (max-width: 768px) {
+            .nav-btn { width: 50px; height: 50px; font-size: 20px; }
+            .prev-btn { left: 15px; }
+            .next-btn { right: 15px; }
+            .close-btn { top: 20px; right: 20px; font-size: 40px; }
+            .lightbox-img-container { max-width: 95%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header" style="height: 80px;">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="bush-background"></div>
+                <img src="img/Logo Mitad de Mundo.png" alt="Logo Mitad del Mundo" class="logo-img">
+                <div class="logo-text-container">
+                    <h1>Servicios de Mantenimiento <br><span class="animated-green-text">Mitad del Mundo</span></h1>
+                </div>
+            </a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="quienes-somos.html">Quiénes somos</a></li>
+                    <li class="dropdown">
+                        <a href="servicios.html">Servicios <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="mantenimiento-piscinas-murcia.html">Mantenimiento de Piscinas en Murcia</a></li>
+                            <li><a href="mantenimiento-jardines-murcia.html">Mantenimiento de Jardines en Murcia</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/MantenimientoylimpiezaMitaddelMundo" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/mantenimientomitaddelmundo_/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/34626254890"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main style="margin-top: 80px;">
+        <section class="section" style="background: linear-gradient(135deg, var(--white) 0%, #f5f5f5 100%); position: relative; overflow: hidden;">
+            <!-- Elementos decorativos de fondo -->
+            <div style="position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: rgba(0, 0, 0, 0.02); border-radius: 50%; z-index: 0;"></div>
+            
+            <div class="container reveal fade-up">
+            <div class="animated-title-container">
+                <div class="title-glass-card">
+                    <h2 class="section-title"><i class="fas fa-camera-retro" style="color: var(--primary-color); margin-right: 15px;"></i>Galería de Proyectos</h2>
+                </div>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(0)">
+                    <img src="img/1.png" alt="Proyecto 1">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(1)">
+                    <img src="img/2.png" alt="Proyecto 2">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(2)">
+                    <img src="img/3.png" alt="Proyecto 3">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(3)">
+                    <img src="img/4.jpeg" alt="Proyecto 4">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(4)">
+                    <img src="img/5.png" alt="Proyecto 5">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(5)">
+                    <img src="img/6.png" alt="Proyecto 6">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(6)">
+                    <img src="img/7.png" alt="Proyecto 7">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(7)">
+                    <img src="img/8.png" alt="Proyecto 8">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(8)">
+                    <img src="img/9.png" alt="Proyecto 9">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(9)">
+                    <img src="img/10.png" alt="Proyecto 10">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(10)">
+                    <img src="img/11.png" alt="Proyecto 11">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(11)">
+                    <img src="img/12.png" alt="Proyecto 12">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(12)">
+                    <img src="img/13.jpg" alt="Proyecto 13">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(13)">
+                    <img src="img/14.jpg" alt="Proyecto 14">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(14)">
+                    <img src="img/15.png" alt="Proyecto 15">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(15)">
+                    <img src="img/16.png" alt="Proyecto 16">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(16)">
+                    <img src="img/17.png" alt="Proyecto 17">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(17)">
+                    <img src="img/18.png" alt="Proyecto 18">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(18)">
+                    <img src="img/19.png" alt="Proyecto 19">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(19)">
+                    <img src="img/20.jpeg" alt="Proyecto 20">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(20)">
+                    <img src="img/21.jpeg" alt="Proyecto 21">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(21)">
+                    <img src="img/22.jpeg" alt="Proyecto 22">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(22)">
+                    <img src="img/23.jpeg" alt="Proyecto 23">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(23)">
+                    <img src="img/24.jpeg" alt="Proyecto 24">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(24)">
+                    <img src="img/25.jpeg" alt="Proyecto 25">
+                </div>
+                <div class="gallery-item reveal fade-up" onclick="openLightbox(25)">
+                    <img src="img/26.jpeg" alt="Proyecto 26">
+                </div>
+            </div>
+
+            <!-- Lightbox Modal -->
+            <div id="customLightbox" class="custom-lightbox">
+                <span class="close-btn" onclick="closeCustomLightbox()">&times;</span>
+                <button class="nav-btn prev-btn" onclick="changeCustomImage(-1)">&#10094;</button>
+                <div class="lightbox-img-container">
+                    <img class="custom-lightbox-img" id="customLightboxImg" src="">
+                </div>
+                <button class="nav-btn next-btn" onclick="changeCustomImage(1)">&#10095;</button>
+            </div>
+
+            <script>
+                let currentIdx = 0;
+                let imagesList = [];
+
+                function initGallery() {
+                    const imgs = document.querySelectorAll('.gallery-grid img');
+                    imagesList = Array.from(imgs).map(i => i.getAttribute('src'));
+                }
+
+                function openLightbox(index) {
+                    if (imagesList.length === 0) initGallery();
+                    currentIdx = index;
+                    const lb = document.getElementById('customLightbox');
+                    const lbImg = document.getElementById('customLightboxImg');
+                    lbImg.src = imagesList[currentIdx];
+                    lb.style.display = 'flex';
+                    setTimeout(() => lb.classList.add('active'), 10);
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closeCustomLightbox() {
+                    const lb = document.getElementById('customLightbox');
+                    lb.classList.remove('active');
+                    setTimeout(() => lb.style.display = 'none', 400);
+                    document.body.style.overflow = 'auto';
+                }
+
+                function changeCustomImage(step) {
+                    currentIdx += step;
+                    if (currentIdx >= imagesList.length) currentIdx = 0;
+                    if (currentIdx < 0) currentIdx = imagesList.length - 1;
+                    document.getElementById('customLightboxImg').src = imagesList[currentIdx];
+                }
+
+                // Keyboard support
+                document.addEventListener('keydown', (e) => {
+                    const lb = document.getElementById('customLightbox');
+                    if (lb && lb.classList.contains('active')) {
+                        if (e.key === 'Escape') closeCustomLightbox();
+                        if (e.key === 'ArrowRight') changeCustomImage(1);
+                        if (e.key === 'ArrowLeft') changeCustomImage(-1);
+                    }
+                });
+
+                window.addEventListener('DOMContentLoaded', initGallery);
+            </script>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div style="margin-bottom: 25px;">
+                    <img src="img/Logo Mitad de Mundo.png" alt="Logo" style="height: 65px; filter: brightness(0) invert(1);">
+                </div>
+                <p>Especialistas en el mantenimiento integral de espacios verdes y zonas de baño en la Región de Murcia. Más de 15 años transformando entornos.</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/MantenimientoylimpiezaMitaddelMundo" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/mantenimientomitaddelmundo_/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/34626254890"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="mantenimiento-jardines-murcia.html"><i class="fas fa-chevron-right"></i> Jardines</a></li>
+                    <li><a href="mantenimiento-piscinas-murcia.html"><i class="fas fa-chevron-right"></i> Piscinas</a></li>
+                    <li><a href="galeria.html"><i class="fas fa-chevron-right"></i> Galería</a></li>
+                    <li><a href="contacto.html"><i class="fas fa-chevron-right"></i> Presupuesto</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Enlaces de interés</h3>
+                <ul>
+                    <li><a href="https://www.comerciosyservicios.com/empresademantenimientosenmurcia.htm" target="_blank"><i class="fas fa-external-link-alt"></i> Comercios y servicios</a></li>
+                    <li><a href="politica-privacidad.html"><i class="fas fa-shield-alt"></i> Política de privacidad</a></li>
+                    <li><a href="aviso-legal.html"><i class="fas fa-file-contract"></i> Aviso Legal</a></li>
+                    <li><a href="politica-cookies.html"><i class="fas fa-cookie-bite"></i> Política de cookies</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <div class="footer-contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>Murcia, España <br>(Toda la provincia)</p>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-phone"></i>
+                    <p>626 254 890 <br> 633 113 804 <br> 696 318 687</p>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>abad-rigoberto@hotmail.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="container" style="margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px;">
+            <div class="footer-info-desplegable">
+                <details>
+                    <summary style="color: var(--white); font-weight: 700; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; font-size: 1.1rem;">
+                        <i class="fas fa-info-circle" style="color: var(--primary-color);"></i> Información de interés
+                        <i class="fas fa-chevron-down" style="font-size: 0.8rem; transition: transform 0.3s;"></i>
+                    </summary>
+                    <div style="margin-top: 15px; color: #b0b0b0; font-size: 0.95rem; line-height: 1.6;">
+                        <p>Si quiere o necesita poder acceder a nuestras hojas de reclamaciones, solo tiene que ponerse en contacto con nosotros a través del siguiente email: <a href="mailto:abad-rigoberto@hotmail.com" style="color: var(--primary-color); text-decoration: underline;">abad-rigoberto@hotmail.com</a> y te daremos información detallada.</p>
+                        <p style="margin-top: 10px;">Asimismo, si necesita gestionar algún tipo de queja, deberá enviarnos un correo electrónico a la misma dirección <a href="mailto:abad-rigoberto@hotmail.com" style="color: var(--primary-color); text-decoration: underline;">abad-rigoberto@hotmail.com</a> para poder atenderla con la máxima celeridad posible.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 <strong>Servicios de Mantenimiento Mitad del Mundo</strong>. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/34626254890" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/script.js?v=3"></script>
+</body>
+</html>
